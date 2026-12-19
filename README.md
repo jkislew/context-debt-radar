@@ -23,6 +23,8 @@ ready counts, and the most common missing context.
 explainable: same issue, same score, every point traceable. Free to run,
 auditable, and it never hallucinates a reason.
 
+Public repo: https://github.com/jkislew/context-debt-radar
+
 ## Run / deploy
 
 Prereqs: Node 22+, free Atlassian Cloud developer site with Jira,

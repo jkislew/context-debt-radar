@@ -70,6 +70,9 @@ automation-rule triggers when debt crosses a threshold, and a Rovo agent
 that answers "can a new teammate pick up ABC-123 today?" using the same
 engine so the agent and the panel can never disagree.
 
+## Code repository
+https://github.com/jkislew/context-debt-radar (public; `npm test` + `npm run demo` need no Atlassian account)
+
 ## Built with
 Atlassian Forge, UI Kit, Jira REST API, Node.js, JavaScript
 
