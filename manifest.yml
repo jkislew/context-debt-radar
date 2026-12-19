@@ -1,0 +1,37 @@
+# Context Debt Radar — Atlassian Forge app (Jira, UI Kit)
+# app.id is written by `forge create`; replace the placeholder with the
+# generated id, or run forge create first and copy this manifest over it.
+modules:
+  jira:issuePanel:
+    - key: context-debt-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Context Debt Radar
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:globalPage:
+    - key: context-debt-radar-page
+      resource: dashboard
+      resolver:
+        function: resolver
+      render: native
+      title: Context Debt Radar
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: dashboard
+    path: src/frontend/dashboard.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-FORGE-CREATE-APP-ID

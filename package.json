@@ -1,0 +1,22 @@
+{
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/bridge": "^7.5.1",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "description": "Atlassian Forge app that scores missing context on Jira issues \u2014 explainable, deterministic, no LLM cost.",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "context-debt-radar",
+  "private": true,
+  "scripts": {
+    "lint": "node --check src/index.js && node --check src/lib/scoring.js",
+    "test": "node --test test/scoring.test.js",
+    "demo": "node demo/run-demo.mjs"
+  },
+  "type": "module",
+  "version": "1.1.0"
+}

@@ -1,0 +1,36 @@
+# OPTIONAL bonus variant — only use if the Atlassian site has Rovo activated
+# (Standard/Premium/Enterprise). Merge these modules into manifest.yml,
+# redeploy, and TEST the agent before claiming the Best Agents bonus.
+# Do not claim a bonus you have not seen working.
+# Also add scope read:chat:rovo under permissions.scopes when merging
+# (required for Rovo agents per Atlassian docs; verify with forge lint).
+modules:
+  rovo:agent:
+    - key: context-debt-agent
+      name: Context Debt Radar
+      description: Scores a Jira issue's missing context and explains every point with evidence.
+      prompt: >
+        You are Context Debt Radar. When a user gives you a Jira issue key,
+        call the score-context-debt action and present its handover brief
+        verbatim, then list the top three fixes. Never invent a score:
+        if the action fails, say so plainly.
+      conversationStarters:
+        - Score the context debt of DEMO-42
+        - Can a new teammate pick up ABC-123 today?
+      actions:
+        - score-context-debt
+  action:
+    - key: score-context-debt
+      name: Score context debt
+      function: contextDebtAction
+      actionVerb: GET
+      description: Fetches a Jira issue and returns its explainable context-debt score and handover brief.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key, for example ABC-123.
+  function:
+    - key: contextDebtAction
+      handler: index.contextDebtAction
